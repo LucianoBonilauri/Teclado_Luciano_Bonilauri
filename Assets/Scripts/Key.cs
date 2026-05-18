@@ -10,18 +10,15 @@ public class Key : MonoBehaviour
     void OnMouseDown(){
         Debug.Log("Click en " +  gameObject.name);
         transform.Translate(0,-1,0);
+        pressed = true;
     }
 
     void OnMouseUp(){
         if(pressed){
             transform.Translate(0,pressedOffset,0);
+            pressed = false;
         }
 
-    }
-    void OnMouseExit(){
-        if(pressed){
-            transform.Translate(0,pressedOffset,0);
-        }
     }
 
 }
